@@ -1,6 +1,6 @@
 ---
 title: "FreedomWorks."
-description: "Today we launch an agency that&#8217;s right for today. Not yesterday."
+description: "Today we launch an agency that’s right for today. Not yesterday."
 date: "2026-11-11"
 author: "Freedom Works"
 slug: "freedomworks"

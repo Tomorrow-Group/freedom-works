@@ -1066,6 +1066,21 @@ def opens_with_image(html, blocks=3):
         if '<img' in m.group(2): return True
     return False
 
+def standfirst(p):
+    """The Substack subtitle, shown under the headline of Freedom Works' own posts (not the archive),
+    unless the article already opens with the same words."""
+    if p.get('originalPublisher') != 'Freedom Works':
+        return ''
+    d = html.unescape(p.get('description') or '').strip()
+    if not d:
+        return ''
+    norm = lambda t: re.sub(r'[^a-z0-9]+', ' ', html.unescape(t).lower()).strip()
+    opening = norm(re.sub(r'!\[[^\]]*\]\([^)]*\)', ' ', p['body_md'])[:800])
+    if norm(d)[:80] in opening:
+        return ''
+    return '\n    <p class="standfirst">' + esc(d) + '</p>'
+
+
 def source_note(p):
     """Credit line under an article's title. Archive posts came from The Liberty Guild; new ones are Freedom Works' own."""
     url = p.get('originalUrl') or ''
@@ -1097,7 +1112,7 @@ def page_article(p, L, A, strip_images=False):
     return f'''<article>
   <header class="article-head wrap">
     <p class="k">{topic_link}</p>
-    <h1>{esc(p["title"])}</h1>
+    <h1>{esc(p["title"])}</h1>{standfirst(p)}
     <p class="meta">By {byline(p, L)}. {month(p["date"])}. {source_note(p)}</p>
   </header>
   <div class="article-body wrap"><div class="prose">

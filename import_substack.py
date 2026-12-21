@@ -18,6 +18,7 @@ which makes Netlify publish them. To run it by hand:
 If Substack can't be reached it says so and stops without changing anything.
 """
 import email.utils
+import html
 import json
 import os
 import re
@@ -94,7 +95,7 @@ def to_markdown(html):
 
 
 def plain(text):
-    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', text or '')).strip()
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', text or ''))).strip()
 
 
 def quote(s):

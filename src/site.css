@@ -178,7 +178,7 @@ section,.band{position:relative}
 /* italic accents: one treatment everywhere */
 .thin,h1 em,h2 em,.sec-title em{font-style:italic}
 /* text serif: subheads, leads, quotes, card titles */
-.lead-light,.intro-lead,.page-hero .intro p,.dh-lead,.proj-body .brief,.c3-p,.svc-intro,.svc-lead,.panel .belief,.im-head p,.dh-end p,.hero-sub{
+.lead-light,.article-head .standfirst,.intro-lead,.page-hero .intro p,.dh-lead,.proj-body .brief,.c3-p,.svc-intro,.svc-lead,.panel .belief,.im-head p,.dh-end p,.hero-sub{
   font-family:var(--f-serif);font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:400}
 .cards .t,.tile h3,.tile h2,.panel .free,.cs-sec h2,.box h2,.svc-articles .t,.c3-offers .ov,.ct-card h3,.ct-card h2{font-family:var(--f-serif);font-weight:400}
 /* labels: condensed caps */
@@ -726,6 +726,7 @@ a.im-card:hover .n{color:var(--linen)}
 .article-head>*{max-width:var(--read);margin-inline:auto}
 .article-head .k{color:var(--muted);margin-bottom:var(--sp-5)}
 .article-head h1{font-family:var(--f-serif);font-size:clamp(2.5rem,1.6rem + 3.4vw,4.75rem);line-height:1.02;letter-spacing:-.015em;color:var(--heading)}
+.article-head .standfirst{margin-top:var(--sp-5);color:var(--ink)}
 .article-head .meta{margin-top:var(--sp-5);padding-top:var(--sp-4);border-top:1px solid var(--line);font-size:var(--fs-caption);color:var(--muted)}
 .article-head .meta a{color:var(--ink)}
 .article-body{padding-bottom:var(--sp-section)}

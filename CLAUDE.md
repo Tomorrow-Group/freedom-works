@@ -60,6 +60,7 @@ This repository is the freedom.works website. Read this file before changing any
 - To publish a new Substack post straight away: GitHub, Actions, "Import new Substack posts", Run workflow.
 - Imported posts are credited to "Freedom Works". To name the author, add `["<slug>", "<name>"]` to `src/confirmed_authors.json`.
 - The topic is guessed from the title and subtitle. If it's wrong, change the `tag:` line in the article's file (keys are in `TAGS` in `build.py`).
+- The repository is public, so GitHub switches the schedule off after 60 days with no commits. Re-enable it under Actions, "Import new Substack posts", Enable workflow.
 - If the Action fails, open its log. The usual cause is a link in the post to a freedom.works page that doesn't exist; `qa.py` names it.
 
 **Add a Thinking article that isn't on Substack.** Add `src/thinking/<slug>.md` with this front matter, copying an existing article:
