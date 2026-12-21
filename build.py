@@ -1067,10 +1067,8 @@ def opens_with_image(html, blocks=3):
     return False
 
 def standfirst(p):
-    """The Substack subtitle, shown under the headline of Freedom Works' own posts (not the archive),
+    """The article's subtitle (its Substack subtitle, kept as its description), shown under the headline,
     unless the article already opens with the same words."""
-    if p.get('originalPublisher') != 'Freedom Works':
-        return ''
     d = html.unescape(p.get('description') or '').strip()
     if not d:
         return ''
