@@ -1,0 +1,6 @@
+Upload to the top level of the freedom-works repository on GitHub (Add file > Upload files):
+  CLAUDE.md, qa.py, WEBSITE-HANDOVER.md, import_substack.py, requirements.txt, build.py
+
+Then create one more file in GitHub (Add file > Create new file):
+  name it   .github/workflows/substack-import.yml
+  and paste in the contents of substack-import.yml from this folder.

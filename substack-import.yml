@@ -1,0 +1,51 @@
+# Every morning, add any new Substack posts to the Thinking section.
+# It checks the site still builds and passes qa.py before saving anything.
+# Saving the new files to GitHub makes Netlify publish them.
+# To run it now: GitHub > Actions > "Import new Substack posts" > Run workflow.
+name: Import new Substack posts
+
+on:
+  schedule:
+    - cron: "17 7 * * *"      # 07:17 UTC every day
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: substack-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Look for new posts
+        run: python3 import_substack.py
+
+      - name: Copy their images into the site
+        run: python3 fetch_thinking_images.py
+
+      - name: Check the site still builds
+        run: python3 build.py && python3 qa.py
+
+      - name: Save new posts to GitHub
+        run: |
+          git config user.name "Substack import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/thinking src/thinking-img src/thinking-images.json
+          if git diff --cached --quiet; then
+            echo "No new posts today."
+          else
+            git commit -m "Thinking: add new posts from Substack"
+            git push
+          fi

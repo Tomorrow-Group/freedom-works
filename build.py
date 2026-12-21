@@ -1066,6 +1066,17 @@ def opens_with_image(html, blocks=3):
         if '<img' in m.group(2): return True
     return False
 
+def source_note(p):
+    """Credit line under an article's title. Archive posts came from The Liberty Guild; new ones are Freedom Works' own."""
+    url = p.get('originalUrl') or ''
+    if not url:
+        return ''
+    link = f'<a href="{esc(url)}">'
+    if p.get('originalPublisher', 'The Liberty Guild') == 'The Liberty Guild':
+        return 'Originally published by The Liberty Guild, now Freedom Works. ' + link + 'Read the original</a>'
+    return link + 'Also on Substack</a>'
+
+
 def page_article(p, L, A, strip_images=False):
     body = markdown.markdown(p['body_md'], extensions=['extra'])
     body = localise_inline(body, A)
@@ -1087,7 +1098,7 @@ def page_article(p, L, A, strip_images=False):
   <header class="article-head wrap">
     <p class="k">{topic_link}</p>
     <h1>{esc(p["title"])}</h1>
-    <p class="meta">By {byline(p, L)}. {month(p["date"])}. Originally published by The Liberty Guild, now Freedom Works. <a href="{esc(p["originalUrl"])}">Read the original</a></p>
+    <p class="meta">By {byline(p, L)}. {month(p["date"])}. {source_note(p)}</p>
   </header>
   <div class="article-body wrap"><div class="prose">
 {body}
