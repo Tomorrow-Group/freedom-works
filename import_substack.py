@@ -2,9 +2,10 @@
 """Bring new Substack posts into the site's Thinking section.
 
 Reads the Substack feed and saves each new post as src/thinking/<slug>.md,
-in the same format as the articles already there. It only adds posts dated
-on or after the newest article the site already has, so older posts that
-were left out at launch stay out. It never changes or deletes an article.
+in the same format as the articles already there. It adds any post dated on
+or after LAUNCH that the site doesn't have yet, so a post published out of
+order still comes in, while older posts left out at launch stay out. It never
+changes or deletes an article.
 
 A GitHub Action (.github/workflows/substack-import.yml) runs this every
 morning, checks the site still builds, and saves the new files to GitHub,
@@ -34,6 +35,7 @@ FEED = os.environ.get('SUBSTACK_FEED', 'https://freedomworkings.substack.com/fee
 HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; FreedomWorksSiteBuild/1.0)'}
 NS = {'content': 'http://purl.org/rss/1.0/modules/content/', 'dc': 'http://purl.org/dc/elements/1.1/'}
 PEOPLE = {'Jon Williams', 'Aimée Luther'}        # bylines kept as written; anything else becomes "Freedom Works"
+LAUNCH = '2026-10-20'                             # newest article at the site's launch import
 MIN_WORDS = 120                                   # shorter than this is usually a paywalled preview: skipped
 
 # Topic, from words in the title and subtitle. First match wins; otherwise "Culture and advertising".
@@ -118,7 +120,10 @@ def main():
         print(f'Could not read the Substack feed ({FEED}): {e}. Nothing changed.')
         return 0
     added = []
-    for item in root.iter('item'):
+    items = list(root.iter('item'))
+    if items:
+        print(f'Substack feed: {len(items)} posts, newest "{plain(items[0].findtext("title"))}" ({plain(items[0].findtext("pubDate"))}).')
+    for item in items:
         link = (item.findtext('link') or '').strip()
         m = re.search(r'/p/([a-z0-9-]+)', link)
         if not m:
@@ -130,7 +135,7 @@ def main():
             date = email.utils.parsedate_to_datetime(item.findtext('pubDate')).strftime('%Y-%m-%d')
         except Exception:
             continue
-        if newest and date < newest:
+        if date < LAUNCH:
             continue
         title = plain(item.findtext('title'))
         html = item.findtext('content:encoded', namespaces=NS) or ''
