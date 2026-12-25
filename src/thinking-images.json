@@ -1005,5 +1005,10 @@
    "w": 1400,
    "h": 791
   }
+ },
+ "a-special-relationship": {
+  "file": "thinking/a-special-relationship.webp",
+  "src": "https://substackcdn.com/image/fetch/$s_!c1ic!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa5609af0-f3cb-4dae-ac46-9ad36ac7d7af_960x544.png",
+  "from": "cover"
  }
 }
